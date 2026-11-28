@@ -36,7 +36,8 @@ import { join } from "node:path";
 
 // entry.png lives beside main.ts in the repository. The URL form keeps the
 // lookup anchored to this file whatever directory the grader starts from.
-const source = new URL("./entry.png", import.meta.url); // Anchored to this file because the grader runs from a foreign cwd, where a bare "entry.png" would fail with ENOENT.
+const OUTPUT_NAME = "entry.png";
+const source = new URL(`./${OUTPUT_NAME}`, import.meta.url); // Anchored to this file because the grader runs from a foreign cwd, where a bare "entry.png" would fail with ENOENT.
 if (!existsSync(source)) {
   throw new Error("entry.png is missing beside main.ts; nothing to submit");
 }
@@ -44,7 +45,7 @@ if (!existsSync(source)) {
 // The grader writes to /output; local runs override it through the env var,
 // which keeps the same program usable both in the sandbox and on a laptop.
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const target = join(outputDir, "entry.png");
+const target = join(outputDir, OUTPUT_NAME);
 
 copyFileSync(source, target);
 
