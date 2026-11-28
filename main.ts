@@ -36,7 +36,7 @@ import { join } from "node:path";
 
 // entry.png lives beside main.ts in the repository. The URL form keeps the
 // lookup anchored to this file whatever directory the grader starts from.
-const source = new URL("./entry.png", import.meta.url);
+const source = new URL("./entry.png", import.meta.url); // Anchored to this file because the grader runs from a foreign cwd, where a bare "entry.png" would fail with ENOENT.
 if (!existsSync(source)) {
   throw new Error("entry.png is missing beside main.ts; nothing to submit");
 }
